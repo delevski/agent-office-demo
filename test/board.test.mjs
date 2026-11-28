@@ -359,6 +359,20 @@ test('board: chaff is unavailable until its token exists', async () => {
   assert.equal((await create('chaff', '88888888-1234-1234-1234-123456789012')).status, 400);
 });
 
+test('board: ozi is assignable on its own once its token exists, "all" still stays three', async () => {
+  const { call, create } = await setup({ AGENT_TOKEN_OZI: 'o' });
+  const all = await json(await create('all', '99999999-1234-1234-1234-123456789012'));
+  assert.deepEqual(all.tasks.map(t => t.agent), ['instinct', 'hermes', 'tab']);
+  const one = await json(await create('ozi', '99999999-1234-1234-1234-123456789013'));
+  assert.equal(one.status, 200); assert.deepEqual(one.tasks.map(t => t.agent), ['ozi']);
+  const inbox = await json(await call('/api/inbox', undefined, 'o')); assert.equal(inbox.tasks.length, 1); assert.equal(inbox.tasks[0].agent, 'ozi');
+});
+
+test('board: ozi is unavailable until its token exists', async () => {
+  const { create } = await setup();
+  assert.equal((await create('ozi', '99999999-1234-1234-1234-123456789014')).status, 400);
+});
+
 test('paused: nonterminal, never current or stuck, history kept, agent cannot resume it, owner resumes explicitly', async () => {
   const { agentAlert } = await import('../insights.js');
   const { call, create } = await setup(); const task = (await json(await create('tab'))).tasks[0];

@@ -67,7 +67,7 @@ function bootSet(pct, text) { bootFill.style.width = pct + '%'; bootStep.textCon
 let office = null;
 async function loadRoster() {
   try {
-    const r = await fetch('./roster.json?v=25');
+    const r = await fetch('./roster.json?v=26');
     if (!r.ok) throw new Error('roster ' + r.status);
     const d = await r.json();
     if (!Array.isArray(d.agents) || !d.agents.length) throw new Error('empty roster');
@@ -1259,7 +1259,7 @@ function loadAssignMedia() {
 function openAssign(agentId = '') {
   const sel = $('#assign-agent');
   const list = LIVE.length ? LIVE : [];
-  sel.innerHTML = '<option value="all">כולם: inna, Hermes, tobi</option>' + list.filter(a => ['instinct', 'hermes', 'tab', 'chaff'].includes(a.id)).map(a => `<option value="${esc(a.id)}"${a.id === agentId ? ' selected' : ''}>${esc(a.name)}</option>`).join('');
+  sel.innerHTML = '<option value="all">כולם: inna, Hermes, tobi</option>' + list.filter(a => ['instinct', 'hermes', 'tab', 'chaff', 'ozi'].includes(a.id)).map(a => `<option value="${esc(a.id)}"${a.id === agentId ? ' selected' : ''}>${esc(a.name)}</option>`).join('');
   assignRequestId = ''; assignFingerprint = '';
   $('#assign-title').value = ''; $('#assign-note').value = ''; $('#assign-err').textContent = '';
   media?.reset();

@@ -15,10 +15,10 @@ test('index.html: RTL Hebrew, viewport, login form, local assets exist', () => {
   for (const [, src] of html.matchAll(/(?:src|href)="\.\/([^"?]+)/g)) assert.ok(existsSync(new URL(src, root)), src);
 });
 
-test('roster.json: demo agents + real agents (Tab, Instinct, Hermes)', () => {
+test('roster.json: demo agents + real agents (Tab, Instinct, Hermes, Muse as ozi)', () => {
   const r = JSON.parse(read('roster.json'));
   assert.ok(r.agents.length >= 6);
-  assert.deepEqual(r.live.map(a => a.id), ['tab', 'instinct', 'hermes']);
+  assert.deepEqual(r.live.map(a => a.id), ['tab', 'instinct', 'hermes', 'ozi']);
   for (const a of r.live) assert.ok(a.name && a.color && !a.kinds, a.id);
 });
 
@@ -111,8 +111,8 @@ test('v7: reliability remains and owner tasks use a durable inbox, not direct cl
 test('display rename keeps stable identities, handles and icon identities', () => {
  const r=JSON.parse(read('roster.json'));
  const names=Object.fromEntries(r.live.map(a=>[a.id,a.name]));
- assert.deepEqual(names,{tab:'tobi',instinct:'inna',hermes:'Hermes'});
- assert.deepEqual(r.live.map(a=>a.handle),['tab','instinct','hermes']);
+ assert.deepEqual(names,{tab:'tobi',instinct:'inna',hermes:'Hermes',ozi:'ozi'});
+ assert.deepEqual(r.live.map(a=>a.handle),['tab','instinct','hermes','ozi']);
  assert.equal(r.live.find(a=>a.id==='tab').emblem.mono,'to');
  assert.equal(r.live.find(a=>a.id==='instinct').emblem.mono,'in');
 });
