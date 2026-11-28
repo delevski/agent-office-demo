@@ -10,6 +10,7 @@
   "live": [
     {"id": "tab", "name": "tobi", "role": "עוזר אישי", "handle": "tab", "color": "#f7b84d", "skin": "#f2c9a4", "hair": "#2c2320", "longHair": false, "emblem": {"mono": "to", "icon": "tab"}},
     {"id": "instinct", "name": "inna", "role": "סוכן פיתוח", "handle": "instinct", "color": "#4dc9f7", "skin": "#e8b48c", "hair": "#1f1a16", "longHair": false, "emblem": {"mono": "in", "icon": "spark"}},
-    {"id": "hermes", "name": "Hermes", "role": "סוכן אישי", "handle": "hermes", "color": "#c986f2", "skin": "#d9a077", "hair": "#5a3d28", "longHair": true, "emblem": {"mono": "He", "icon": "wing"}}
+    {"id": "hermes", "name": "Hermes", "role": "סוכן אישי", "handle": "hermes", "color": "#c986f2", "skin": "#d9a077", "hair": "#5a3d28", "longHair": true, "emblem": {"mono": "He", "icon": "wing"}},
+    {"id": "ozi", "name": "ozi", "role": "הסוכן הקולי של מטא (Muse)", "handle": "ozi", "color": "#34d399", "skin": "#f2c9a4", "hair": "#3a2a1c", "longHair": false, "emblem": {"mono": "oz", "icon": "megaphone"}}
   ]
 }
