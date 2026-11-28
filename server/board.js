@@ -1,8 +1,8 @@
 // Durable owner-submitted requests. Agent reports cannot create a trusted board request.
 import { notPickedUp } from '../board-state.js';
 import { FILE_ID, MAX_FILES } from './files.js';
-export const BOARD_AGENTS = ['instinct', 'hermes', 'tab', 'chaff'];
-// "All" keeps meaning the original three. chaff is assigned explicitly, one request at a time.
+export const BOARD_AGENTS = ['instinct', 'hermes', 'tab', 'chaff', 'ozi'];
+// "All" keeps meaning the original three. chaff and ozi are assigned explicitly, one request at a time.
 export const ALL_AGENTS = ['instinct', 'hermes', 'tab'];
 export const BOARD_LIMIT = 300;
 export const TERMINAL = ['done', 'failed', 'cancelled']; // a settled task takes no more claims or reports
